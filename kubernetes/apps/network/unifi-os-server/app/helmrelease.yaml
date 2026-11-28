@@ -52,7 +52,7 @@ spec:
       webui:
         annotations:
           # Internal DNS only (k8s-gateway), not published by external-dns
-          coredns.io/hostname: "unifi-os.${SECRET_DOMAIN}"
+          coredns.io/hostname: "unifi.${SECRET_DOMAIN},unifi-os.${SECRET_DOMAIN}"
       hotspotSecured:
         enabled: true
       hotspotRedirect0:
