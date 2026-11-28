@@ -133,6 +133,20 @@
       ignoreTests: true,
     },
     {
+      description: 'Homebridge date tags, merged by hand',
+      matchDatasources: [
+        'docker',
+      ],
+      matchPackageNames: [
+        'homebridge/homebridge',
+      ],
+      // The default docker versioning reads 2026-09-02 as version 2026 with
+      // suffix 09-02, so it never offers a newer tag.
+      versioning: 'regex:^(?<major>\\d{4})-(?<minor>\\d{2})-(?<patch>\\d{2})$',
+      // A "minor" date bump can carry a new Node.js major.
+      automerge: false,
+    },
+    {
       matchUpdateTypes: [
         'major',
       ],
