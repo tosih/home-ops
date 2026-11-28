@@ -12,3 +12,4 @@ resources:
   - ./k8s-gateway/ks.yaml
   - ./tailscale/ks.yaml
   - ./unifi-network-application/ks.yaml
+  - ./unifi-os-server/ks.yaml
