@@ -23,9 +23,8 @@ spec:
     remediation:
       retries: 3
   values:
-    # The address devices already inform to. It stays with the old controller
-    # until cutover, when this app takes over the IP.
-    systemIp: "10.0.50.110"
+    # The address devices inform to; must match lbipam.cilium.io/ips below
+    systemIp: "10.0.50.111"
     resources:
       requests:
         cpu: 250m
