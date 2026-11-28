@@ -21,7 +21,8 @@ spec:
     fullnameOverride: *app
     controllers:
       unifi-network-application:
-        replicas: 1
+        # Stopped after the move to unifi-os-server; volumes are kept for rollback
+        replicas: 0
         strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
@@ -124,7 +125,7 @@ spec:
                 memory: 2Gi
 
       mongodb:
-        replicas: 1
+        replicas: 0
         strategy: Recreate
         containers:
           app:
