@@ -1,0 +1,62 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/fluxcd-community/flux2-schemas/main/helmrelease-helm-v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: unifi-os-server
+spec:
+  interval: 1h
+  # First boot of the systemd stack takes several minutes
+  timeout: 15m
+  chart:
+    spec:
+      chart: unifi-os-server
+      version: 0.2.17
+      sourceRef:
+        kind: HelmRepository
+        name: unifi-os-server
+  install:
+    remediation:
+      retries: -1
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  values:
+    # The address devices already inform to. It stays with the old controller
+    # until cutover, when this app takes over the IP.
+    systemIp: "10.0.50.110"
+    resources:
+      requests:
+        cpu: 250m
+        memory: 1536Mi
+      limits:
+        memory: 4Gi
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: node-role.kubernetes.io/control-plane
+                  operator: DoesNotExist
+    persistence:
+      data:
+        existingClaim: unifi-os-server-data
+      mongo:
+        existingClaim: unifi-os-server-mongodb
+    service:
+      type: LoadBalancer
+      annotations:
+        lbipam.cilium.io/ips: "10.0.50.111"
+        lbipam.cilium.io/sharing-key: unifi-os-server
+    ports:
+      webui:
+        annotations:
+          # Internal DNS only (k8s-gateway), not published by external-dns
+          coredns.io/hostname: "unifi-os.${SECRET_DOMAIN}"
+      hotspotSecured:
+        enabled: true
+      hotspotRedirect0:
+        enabled: true
+      mobileSpeedtest:
+        enabled: true
