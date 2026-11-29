@@ -122,6 +122,9 @@ spec:
             enabled: true
             port: 4003
             protocol: UDP
+          mcp:
+            enabled: true
+            port: 9584
 
     persistence:
       config:
