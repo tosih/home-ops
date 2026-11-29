@@ -7,7 +7,6 @@ components:
   - ../../components/common
 resources:
   - ./immich/ks.yaml
-#  - ./opencloud/ks.yaml
   - ./filebrowser/ks.yaml
   - ./memos/ks.yaml
   - ./media-nfs-pv.yaml
