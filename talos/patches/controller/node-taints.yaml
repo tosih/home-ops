@@ -1,0 +1,4 @@
+machine:
+  nodeTaints:
+    # Soft taint: pods prefer workers, but DaemonSets and overflow can still run here
+    node-role.kubernetes.io/control-plane: ":PreferNoSchedule"

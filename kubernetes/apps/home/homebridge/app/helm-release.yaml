@@ -28,6 +28,8 @@ spec:
         pod:
           hostNetwork: true
           dnsPolicy: ClusterFirstWithHostNet
+          nodeSelector:
+            node-role.kubernetes.io/worker: ""
         containers:
           app:
             image:
