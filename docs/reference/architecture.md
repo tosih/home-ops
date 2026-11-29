@@ -281,7 +281,6 @@ graph LR
 | Jellyseerr | media | internal | Media request management |
 | Sonarr | media | internal | TV show automation |
 | Radarr | media | internal | Movie automation |
-| Lidarr | media | internal | Music automation |
 | Readarr | media | internal | eBook & audiobook automation |
 | Prowlarr | media | internal | Indexer management |
 | Recyclarr | media | internal | TRaSH guide automation |
