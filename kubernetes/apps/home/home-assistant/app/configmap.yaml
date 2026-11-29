@@ -6,6 +6,16 @@ metadata:
   namespace: home
 data:
   configuration.yaml: |
+    default_config:
+
+    recorder:
+      db_url: !env_var SECRET_RECORDER_DB_URL
+
+    # Written by the UI editors
+    automation: !include automations.yaml
+    script: !include scripts.yaml
+    scene: !include scenes.yaml
+
     auth_oidc:
       client_id: !secret oidc_client_id
       client_secret: !secret oidc_client_secret
