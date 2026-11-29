@@ -6,6 +6,7 @@ resources:
   - ./database.yaml
   - ./helm-release.yaml
   - ./httproute.yaml
+  - ./httproute-mcp.yaml
   - ./oci-repository.yaml
   - ./oidc-secret.yaml
   - ./pvc.yaml
