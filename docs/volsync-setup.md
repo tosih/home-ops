@@ -139,7 +139,6 @@ Here are the PVCs you should consider backing up:
 | Memos | `memos` | 5Gi | **High** | Notes and content |
 | Immich | `immich-media` | 10Ti | **Critical** | Photos (already on NFS, but extra safety) |
 | Syncthing | `syncthing-data` | 100Gi | Medium | Synced files |
-| Romm | `romm-config` | 1Gi | Medium | Game library metadata |
 | Home Assistant | `home-assistant-config` | ? | High | Home automation config |
 | Linkding | `linkding-data` | 5Gi | Medium | Bookmarks |
 

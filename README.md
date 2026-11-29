@@ -67,7 +67,6 @@ See the [Getting Started](https://tosih.github.io/home-ops/getting-started/initi
 | Immich | cloud | Photo & video backup (OIDC) | [photos.tosih.org](https://photos.tosih.org) |
 | ImmichFrame | cloud | Digital photo frame for Immich | [frame.tosih.org](https://frame.tosih.org) |
 | Memos | cloud | Note-taking service | [memos.tosih.org](https://memos.tosih.org) |
-| Romm | cloud | ROM manager for retro gaming | [romm.tosih.org](https://romm.tosih.org) |
 | Syncthing | cloud | Continuous file synchronization | [sync.tosih.org](https://sync.tosih.org) |
 | **Home Automation** | | | |
 | Home Assistant | home | Home automation platform | [home.tosih.org](https://home.tosih.org) |

@@ -208,7 +208,6 @@ kubectl describe externalsecret -n <namespace> <name>
 | AdGuard Home | ❌ No Support | Internal | Native auth |
 | Linkding | ❌ No Support | Internal | Native auth |
 | Memos | ❌ No Support | Internal | Native auth |
-| Romm | ❌ No Support | Internal | Native auth |
 | Syncthing | ❌ No Support | Internal | Native auth |
 | ImmichFrame | ❌ No Support | Internal | Read-only display |
 | TinyAuth | Service | Internal | Authentication microservice |
