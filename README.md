@@ -56,7 +56,6 @@ See the [Getting Started](https://tosih.github.io/home-ops/getting-started/initi
 | Jellyseerr | media | Media request management | [requests.tosih.org](https://requests.tosih.org) |
 | Sonarr | media | TV show automation | [sonarr.tosih.org](https://sonarr.tosih.org) |
 | Radarr | media | Movie automation | [radarr.tosih.org](https://radarr.tosih.org) |
-| Lidarr | media | Music automation | [lidarr.tosih.org](https://lidarr.tosih.org) |
 | Readarr | media | eBook & audiobook automation | [readarr.tosih.org](https://readarr.tosih.org) |
 | Prowlarr | media | Indexer management | [prowlarr.tosih.org](https://prowlarr.tosih.org) |
 | Recyclarr | media | TRaSH guide automation | - |
