@@ -10,5 +10,5 @@ resources:
 #  - ./opencloud/ks.yaml
   - ./filebrowser/ks.yaml
   - ./memos/ks.yaml
-  - ./romm/ks.yaml
+  - ./media-nfs-pv.yaml
   - ./syncthing/ks.yaml
