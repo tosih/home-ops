@@ -58,7 +58,12 @@ spec:
                 echo "Updating configuration.yaml with latest config"
                 cp /tmp/http-config/configuration.yaml /config/configuration.yaml
                 echo "Configuration updated"
-                
+
+                # The included files must exist, or Home Assistant fails to load the config
+                [ -f /config/automations.yaml ] || echo "[]" > /config/automations.yaml
+                [ -f /config/scripts.yaml ] || touch /config/scripts.yaml
+                [ -f /config/scenes.yaml ] || touch /config/scenes.yaml
+
                 # Create secrets.yaml with OIDC credentials
                 echo "Creating secrets.yaml with OIDC credentials"
                 echo "oidc_client_id: $OIDC_CLIENT_ID" > /config/secrets.yaml
@@ -107,6 +112,9 @@ spec:
 
     service:
       app:
+        # Keep the existing name; a second service would otherwise add a suffix
+        forceRename: home-assistant
+        primary: true
         type: LoadBalancer
         annotations:
           lbipam.cilium.io/ips: 10.0.50.106
@@ -122,8 +130,11 @@ spec:
             enabled: true
             port: 4003
             protocol: UDP
-          mcp:
-            enabled: true
+      # HA-MCP: cluster-internal only, reached through the internal gateway
+      mcp:
+        controller: home-assistant
+        ports:
+          http:
             port: 9584
 
     persistence:
