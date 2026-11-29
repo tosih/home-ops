@@ -37,6 +37,9 @@ spec:
       replicaAutoBalance: best-effort
       defaultDataLocality: best-effort
       disableSchedulingOnCordonedNode: true
+      # One rebuild per node at a time (default 5): parallel rebuilds saturate
+      # the disks that control plane nodes share with etcd.
+      concurrentReplicaRebuildPerNodeLimit: 1
 
     longhornManager:
       resources:
