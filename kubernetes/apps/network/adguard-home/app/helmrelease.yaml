@@ -27,7 +27,7 @@ spec:
           app:
             image:
               repository: adguard/adguardhome
-              tag: v1.0.0
+              tag: v1.0.1
             args:
               - --config
               - /opt/adguardhome/conf/AdGuardHome.yaml
