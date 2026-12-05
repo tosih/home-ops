@@ -34,7 +34,7 @@ spec:
           app:
             image:
               repository: homebridge/homebridge
-              tag: "2026-11-15"
+              tag: "2026-11-30"
             env:
               TZ: America/Los_Angeles
               ENABLE_AVAHI: "1"
