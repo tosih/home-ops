@@ -19,6 +19,7 @@
   ],
   ignoreDeps: [
     'ghcr.io/immich-app/immich-machine-learning',
+    'ghcr.io/tosih/airconnect',
   ],
   flux: {
     managerFilePatterns: [
