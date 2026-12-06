@@ -31,8 +31,12 @@ spec:
         containers:
           app:
             image:
-              repository: 1activegeek/airconnect
-              tag: latest
+              # Built from the tosih/AirConnect fork (branch home-ops, upstream master + Dockerfile).
+              # Upstream 1.12.4 has bugs fixed on master but not yet released:
+              # philippe44/AirConnect#603 (speaker vanishes after hours), libraop#57 (volume sync).
+              # Move back to a released image once a version newer than 1.12.4 exists.
+              repository: ghcr.io/tosih/airconnect
+              tag: sha-6a059de9bb18807e5c5f009ae97826f2c597cf47@sha256:f55ba5e4799504d026deadc4e644acd31ecf0967bb24d606b882733fe5a439ca
             env:
               TZ: America/Los_Angeles
               # To exclude devices by name, use -n <token>[,<token>...] (NOT -x, which reads a config file)
