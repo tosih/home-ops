@@ -1,2 +1,21 @@
-- op: remove
-  path: /cluster/apiServer/admissionControl
+cluster:
+  apiServer:
+    admissionControl:
+      - name: PodSecurity
+        configuration:
+          apiVersion: pod-security.admission.config.k8s.io/v1alpha1
+          kind: PodSecurityConfiguration
+          defaults:
+            # enforce stays "privileged" (no behaviour change vs. admission control removed).
+            # audit/warn at "baseline" surface violations without blocking any pod.
+            # Once warnings are clean, raise `enforce` to "baseline".
+            enforce: privileged
+            enforce-version: latest
+            audit: baseline
+            audit-version: latest
+            warn: baseline
+            warn-version: latest
+          exemptions:
+            usernames: []
+            runtimeClasses: []
+            namespaces: [kube-system]
