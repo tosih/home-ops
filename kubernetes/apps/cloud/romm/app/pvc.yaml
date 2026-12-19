@@ -1,0 +1,77 @@
+---
+# Static PVs bound to the existing ZFS datasets that still hold the RomM data
+# (the old dynamically-provisioned PVCs were pruned when RomM was removed).
+# Datasets live on the NAS under Data/kubernetes/ and are exported over NFS.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: romm-library-pv
+spec:
+  capacity:
+    storage: 200Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    namespace: cloud
+    name: romm-library
+  nfs:
+    server: 10.0.0.2
+    path: /mnt/data/kubernetes/pvc-d3422d24-fd38-4b39-aea6-6dafdbbfa31c
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: romm-resources-pv
+spec:
+  capacity:
+    storage: 25Gi
+  accessModes:
+    - ReadWriteMany
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+  claimRef:
+    namespace: cloud
+    name: romm-resources
+  nfs:
+    server: 10.0.0.2
+    path: /mnt/data/kubernetes/pvc-746a5718-e85b-4bfa-a37a-f92d05405412
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-library
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 200Gi
+  storageClassName: ""
+  volumeName: romm-library-pv
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-resources
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 25Gi
+  storageClassName: ""
+  volumeName: romm-resources-pv
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: romm-config-longhorn
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: longhorn
