@@ -10,4 +10,5 @@ resources:
   - ./filebrowser/ks.yaml
   - ./memos/ks.yaml
   - ./media-nfs-pv.yaml
+  - ./romm/ks.yaml
   - ./syncthing/ks.yaml

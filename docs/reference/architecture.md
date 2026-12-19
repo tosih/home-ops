@@ -274,6 +274,7 @@ graph LR
 | Immich | cloud | external | Photo & video backup (OIDC-enabled) |
 | ImmichFrame | cloud | internal | Digital photo frame for Immich |
 | Memos | cloud | internal | Note-taking service |
+| Romm | cloud | internal | ROM manager for retro gaming |
 | Syncthing | cloud | internal | File synchronization |
 | **Media Automation** | | | |
 | Plex | media | internal | Media streaming server |
