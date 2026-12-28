@@ -1,0 +1,89 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: localrock
+spec:
+  interval: 1h
+  chartRef:
+    kind: OCIRepository
+    name: app-template
+  maxHistory: 3
+  install:
+    remediation:
+      retries: 3
+  upgrade:
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    controllers:
+      localrock:
+        type: deployment
+        strategy: Recreate
+        annotations:
+          reloader.stakater.com/auto: "true"
+        containers:
+          app:
+            image:
+              repository: ghcr.io/donsidro/localrock-web
+              tag: 1.1.0
+            env:
+              TZ: America/Los_Angeles
+              PORT: &port 8080
+              HOST: 0.0.0.0
+              LOCALROCK_DATA_DIR: /app/data
+            envFrom:
+              - secretRef:
+                  name: localrock-secret
+            probes:
+              liveness: &probe
+                enabled: true
+                type: HTTP
+                path: /
+                port: *port
+                spec:
+                  initialDelaySeconds: 10
+                  periodSeconds: 10
+                  timeoutSeconds: 2
+                  failureThreshold: 3
+              readiness: *probe
+              startup:
+                <<: *probe
+                spec:
+                  periodSeconds: 5
+                  timeoutSeconds: 2
+                  failureThreshold: 30
+            resources:
+              requests:
+                cpu: 20m
+                memory: 128Mi
+              limits:
+                memory: 512Mi
+    service:
+      app:
+        controller: localrock
+        ports:
+          http:
+            port: *port
+    route:
+      app:
+        enabled: true
+        parentRefs:
+          - name: internal
+            namespace: kube-system
+            sectionName: https
+        hostnames: ["localrock.tosih.org"]
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+    persistence:
+      data:
+        enabled: true
+        type: persistentVolumeClaim
+        existingClaim: localrock-data
+        globalMounts:
+          - path: /app/data
