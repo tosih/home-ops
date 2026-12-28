@@ -25,6 +25,12 @@ spec:
         strategy: Recreate
         annotations:
           reloader.stakater.com/auto: "true"
+        pod:
+          # Cluster DNS resolves api-rr.tosih.org to the public IP; pin it to the
+          # LAN LoadBalancer so TLS (hostname-matched) and MQTT both work.
+          hostAliases:
+            - ip: 10.0.50.112
+              hostnames: ["api-rr.tosih.org"]
         containers:
           app:
             image:
