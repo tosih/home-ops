@@ -6,6 +6,8 @@ resources:
   - ./airconnect/ks.yaml
   - ./home-assistant/ks.yaml
   - ./homebridge/ks.yaml
+  - ./localrock/ks.yaml
+  - ./roborock-server/ks.yaml
   # - ./scrypted/ks.yaml  # Disabled
 components:
   - ../../components/common
