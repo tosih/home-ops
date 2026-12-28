@@ -62,7 +62,7 @@ spec:
         controller: roborock-server
         type: LoadBalancer
         annotations:
-          lbipam.cilium.io/ips: 10.0.50.107
+          lbipam.cilium.io/ips: 10.0.50.112
           # k8s-gateway answers api-rr.tosih.org with this LB IP. Deliberately
           # not external-dns's annotation: that would publish a public record.
           coredns.io/hostname: api-rr.tosih.org
