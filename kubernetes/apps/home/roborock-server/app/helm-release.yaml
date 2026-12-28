@@ -62,8 +62,10 @@ spec:
         controller: roborock-server
         type: LoadBalancer
         annotations:
-          # api-rr.tosih.org must resolve to this IP on the LAN (AdGuard rewrite)
           lbipam.cilium.io/ips: 10.0.50.107
+          # k8s-gateway answers api-rr.tosih.org with this LB IP. Deliberately
+          # not external-dns's annotation: that would publish a public record.
+          coredns.io/hostname: api-rr.tosih.org
         ports:
           https:
             port: *https
